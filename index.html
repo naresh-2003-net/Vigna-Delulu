@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You ❤️</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: url('photo.jpg') no-repeat center center fixed;
+      background-size: cover;
+      overflow: hidden;
+      margin: 0;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 20px;
+      border-radius: 15px;
+      width: 85%;
+      margin: 60px auto;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #ff4d88;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-top: 10px;
+      width: 70%;
+    }
+
+    #message {
+      display: none;
+      text-align: left;
+      margin-top: 20px;
+      white-space: pre-wrap;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    /* 💖 Hearts */
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      font-size: 20px;
+      animation: float 5s linear infinite;
+      color: #ff4d88;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-800px); opacity: 0; }
+    }
+
+    /* ❤️ Final Screen */
+    #finalScreen {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      color: white;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 5;
+    }
+
+    #finalScreen button {
+      font-size: 18px;
+      padding: 12px 25px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Naresh ki Chitti Thalli ante entha istam? 😌</h2>
+
+  <input type="text" id="answer" placeholder="Type your answer">
+  <br>
+  <button onclick="checkAnswer()">Submit</button>
+
+  <p id="response"></p>
+
+  <div id="message"></div>
+</div>
+
+<!-- ❤️ Final Screen -->
+<div id="finalScreen">
+  <h2>Will you stay with me forever... ❤️</h2>
+  <div>
+    <button onclick="yesClicked()">Yes 😍</button>
+    <button onclick="moveNo(this)">No 🙈</button>
+  </div>
+</div>
+
+<!-- 🎶 Music -->
+<audio id="bgMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const fullText = `Naa life lo daily rojulu simple ga untayi kani konni rojulu matram chala special ga marchipoleni memories avuthayi Alanti rojulu chala rare monna roju alanti oka roju
+
+Nuvvu naa daggara unde vidhanam nakosam abadhalu kuda cheppav ani alochisthe nenu chala special ga lucky ga feel ayyanu
+
+Nuvvu chese chinna chinna care kuda naaku chala pedda vishayam laga anipistundi Nuvvu navvutunte naaku teliyani oka happiness vastundi aa smile lo oka magic undi ✨🪄
+Nake kadhu andhariki alane anipistundemo kani naaku matram adi nijanga chala special Aa navvu naa day motham ni complete chesindi Nijamga danikosame ne daggaraki vachanu
+
+Nuvvu pakkana unte time ela pothundo ardham kuda kaadu kani aa moments matram eppatiki gurtundipothayi
+Thank you for that day and before days kuda ❤️
+
+Nuvvu naaku entha important anedi nenu direct ga cheppalekapoyina naa actions lo naa maatallo koncham kanipistundi ani anukuntunna Konni cheppakarle ardham avuthayi anthe kadhaa
+
+Thank you so much for that beautiful day ❤️
+Konni feelings words lo cheppadam kastam kani oka mata cheppagalanu nuvvu naaku chala istam chala ante chala ❤️
+
+You are my best senior best friend and everything Naa kosam nuvvu undadam chala special Thank you so much for existing ❤️
+
+Adhento entha sepu unna inka undali anipisthundi netho endhukantav 😌🫠
+
+Naaku aythe inthe vochu express cheyadam antha kakapoyina I tried my level best 😌
+Enni stunts eskoni ochina enni badhalu padina kani ninnu chudagane anni pothayi idi matram pakka constant ♾️
+
+Rep eppudaina venaki tirigi memories cheppali ante na life lo goppaga cheppadaniki emi lev anukunna kani ippudu netho unna ee rojulu matrame na best memories ani cheppagalanu
+Nenu collect cheskunna memories lo chala valuable ones nethone unnayi Ee 23 years life lo ippativaraku aythe netho unna ee moments eh naaku special memories
+
+I hope you got it andhuke antha special nuv 😌
+
+Itluuuuu
+Nee cutie 😌`;
+
+function checkAnswer() {
+  let ans = document.getElementById("answer").value.toLowerCase();
+  let res = document.getElementById("response");
+
+  if (ans === "chala") {
+    res.innerHTML = "Correct 😌❤️";
+    startSurprise();
+  } else {
+    res.innerHTML = "Hint: Na istam entha ante 😏";
+  }
+}
+
+function startSurprise() {
+  document.getElementById("message").style.display = "block";
+  document.getElementById("bgMusic").play();
+
+  typeText(fullText, "message");
+
+  setInterval(createHeart, 300);
+}
+
+function typeText(text, elementId) {
+  let i = 0;
+  let speed = 25;
+  let el = document.getElementById(elementId);
+
+  function typing() {
+    if (i < text.length) {
+      el.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    } else {
+      showFinalScreen(); // 🔥 show after full message
+    }
+  }
+  typing();
+}
+
+function showFinalScreen() {
+  setTimeout(() => {
+    document.getElementById("finalScreen").style.display = "flex";
+  }, 1000);
+}
+
+function createHeart() {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}
+
+function yesClicked() {
+  alert("You made me the happiest 😍❤️");
+}
+
+function moveNo(btn) {
+  btn.style.position = "absolute";
+  btn.style.top = Math.random() * 80 + "%";
+  btn.style.left = Math.random() * 80 + "%";
+}
+</script>
+
+</body>
+</html>
